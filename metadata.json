@@ -1,0 +1,6 @@
+{
+  "name": "Alexandria AI — Academic Digital Library & Intelligent Tutor",
+  "description": "AI-powered academic library providing instant scholarly summaries, interactive multi-perspective AI professors and tutors, deep conceptual breakdowns, flashcards, and comprehension diagnostics for complex academic subjects.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

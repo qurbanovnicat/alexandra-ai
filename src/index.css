@@ -1,0 +1,303 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, [data-theme="oxford"], [data-theme="oxford"] *, [data-theme="forest"], [data-theme="forest"] *, .dark, .dark *));
+
+@layer base {
+  /* Default: Modern Warm Alabaster / Clean Ivory */
+  :root {
+    --bg-canvas: #FAF9F6;
+    --bg-surface: #FFFFFF;
+    --bg-surface-muted: #F4F2EB;
+    --bg-surface-hover: #ECE9DF;
+    --border-subtle: rgba(28, 25, 23, 0.08);
+    --border-strong: rgba(28, 25, 23, 0.16);
+    --text-primary: #18181B;
+    --text-secondary: #52525B;
+    --text-muted: #848490;
+    --accent-primary: #18181B;
+    --accent-contrast: #FFFFFF;
+    --card-shadow: 0 4px 20px -2px rgba(28, 25, 23, 0.05), 0 2px 6px -1px rgba(28, 25, 23, 0.03);
+    --card-shadow-hover: 0 20px 30px -4px rgba(28, 25, 23, 0.09), 0 8px 12px -2px rgba(28, 25, 23, 0.04);
+  }
+
+  /* Deep Obsidian Dark Mode (Linear / Vercel Aesthetic) */
+  [data-theme="dark"] {
+    --bg-canvas: #090A0D;
+    --bg-surface: #12141A;
+    --bg-surface-muted: #1A1D26;
+    --bg-surface-hover: #222632;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text-primary: #F4F4F5;
+    --text-secondary: #A1A1AA;
+    --text-muted: #71717A;
+    --accent-primary: #F4F4F5;
+    --accent-contrast: #090A0D;
+    --card-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.6), 0 2px 6px -1px rgba(0, 0, 0, 0.4);
+    --card-shadow-hover: 0 24px 38px -6px rgba(0, 0, 0, 0.8), 0 10px 16px -2px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Oxford Deep Navy Theme */
+  [data-theme="oxford"] {
+    --bg-canvas: #060B17;
+    --bg-surface: #0E172C;
+    --bg-surface-muted: #152240;
+    --bg-surface-hover: #1E2F56;
+    --border-subtle: rgba(148, 163, 184, 0.12);
+    --border-strong: rgba(148, 163, 184, 0.22);
+    --text-primary: #F1F5F9;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
+    --accent-primary: #F8FAFC;
+    --accent-contrast: #060B17;
+    --card-shadow: 0 8px 24px -4px rgba(6, 11, 23, 0.7);
+    --card-shadow-hover: 0 24px 36px -6px rgba(6, 11, 23, 0.9);
+  }
+
+  /* Scholarly Forest Green Theme */
+  [data-theme="forest"] {
+    --bg-canvas: #07120E;
+    --bg-surface: #0E201A;
+    --bg-surface-muted: #152E25;
+    --bg-surface-hover: #1D3D32;
+    --border-subtle: rgba(151, 177, 165, 0.12);
+    --border-strong: rgba(151, 177, 165, 0.22);
+    --text-primary: #ECFDF5;
+    --text-secondary: #A7F3D0;
+    --text-muted: #6EE7B7;
+    --accent-primary: #FFFFFF;
+    --accent-contrast: #07120E;
+    --card-shadow: 0 8px 24px -4px rgba(7, 18, 14, 0.7);
+    --card-shadow-hover: 0 24px 36px -6px rgba(7, 18, 14, 0.9);
+  }
+
+  /* Warm Antique Sepia Theme */
+  [data-theme="sepia"] {
+    --bg-canvas: #EDE6D8;
+    --bg-surface: #FAF7F0;
+    --bg-surface-muted: #E4DAC9;
+    --bg-surface-hover: #D8CCB7;
+    --border-subtle: rgba(68, 51, 34, 0.12);
+    --border-strong: rgba(68, 51, 34, 0.22);
+    --text-primary: #2B2117;
+    --text-secondary: #5C4B3C;
+    --text-muted: #826E5C;
+    --accent-primary: #2B2117;
+    --accent-contrast: #FAF7F0;
+    --card-shadow: 0 4px 16px -2px rgba(43, 33, 23, 0.08);
+    --card-shadow-hover: 0 16px 28px -4px rgba(43, 33, 23, 0.14);
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
+  }
+
+  h1, h2, h3, .font-serif-academic {
+    font-family: 'Newsreader', Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+
+  .font-seal {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.06em;
+  }
+
+  .reading-column {
+    max-width: 68ch;
+    line-height: 1.85;
+  }
+
+  .editorial-drop-cap::first-letter {
+    font-family: 'Newsreader', Georgia, serif;
+    float: left;
+    font-size: 3.5rem;
+    line-height: 0.85;
+    padding-top: 4px;
+    padding-right: 10px;
+    padding-bottom: 2px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+}
+
+/* Glassmorphism and bespoke modern card styles */
+.glass-surface {
+  background: var(--bg-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.modern-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  box-shadow: var(--card-shadow);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modern-card:hover {
+  box-shadow: var(--card-shadow-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Rich Article Styles (Visual & Interactive Guide) */
+.rich-article {
+  font-family: inherit;
+  line-height: 1.75;
+}
+.rich-article h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+.rich-article h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+.rich-article h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 1rem;
+  margin-bottom: 0.35rem;
+  color: var(--text-primary);
+}
+.rich-article p {
+  margin-bottom: 0.85rem;
+  color: var(--text-primary);
+}
+.rich-article ul, .rich-article ol {
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+}
+.rich-article li {
+  margin-bottom: 0.35rem;
+}
+.rich-article .cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.rich-article .card {
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+}
+.rich-article .def {
+  background: rgba(59, 130, 246, 0.08);
+  border-left: 4px solid #3b82f6;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.rich-article .def b.lbl {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #2563eb;
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+}
+.rich-article .note {
+  background: rgba(245, 158, 11, 0.1);
+  border-left: 4px solid #f59e0b;
+  color: var(--text-primary);
+  border-radius: 0.5rem;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.92rem;
+}
+.rich-article .formula {
+  font-family: ui-serif, Georgia, Cambria, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  display: inline-block;
+  margin: 0.4rem 0;
+}
+.rich-article .steps {
+  counter-reset: s;
+  list-style: none;
+  padding: 0;
+}
+.rich-article .steps li {
+  counter-increment: s;
+  padding-left: 2.25rem;
+  position: relative;
+  margin-bottom: 0.75rem;
+}
+.rich-article .steps li::before {
+  content: counter(s);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: #3b82f6;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.rich-article table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+}
+.rich-article th, .rich-article td {
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+}
+.rich-article th {
+  background: var(--bg-surface-muted);
+  font-weight: 600;
+}
+.rich-article .vis svg {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  height: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  background: var(--bg-surface);
+}
